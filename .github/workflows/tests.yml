@@ -1,0 +1,65 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install
+        run: python -m pip install -e ".[notebook]" ruff
+      - name: Ruff
+        run: |
+          ruff check src tests
+          ruff format --check src tests
+      - name: Tests
+        run: python -m unittest -v
+      - name: Evaluate
+        run: xglab evaluate --results out --plot out/calibration.png
+      - name: Run the notebook
+        run: |
+          python - <<'PY'
+          import nbformat
+          from nbclient import NotebookClient
+          notebook = nbformat.read("notebooks/xg_calibration.ipynb", as_version=4)
+          NotebookClient(notebook, timeout=600, kernel_name="python3",
+                         resources={"metadata": {"path": "notebooks"}}).execute()
+          print("The notebook runs from top to bottom.")
+          PY
+
+  rebuild:
+    name: Rebuild the shot table from the original files
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install
+        run: python -m pip install -e .
+      - uses: actions/cache@v4
+        with:
+          path: data/raw
+          key: wyscout-originals-${{ hashFiles('src/xglab/source.py') }}
+      - name: Fetch the originals from figshare and check their SHA-256
+        run: xglab fetch
+      - name: Rebuild the table and compare it with the pinned checksum
+        run: xglab check-table

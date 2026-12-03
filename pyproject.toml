@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "expected-goals-calibration-lab"
+version = "0.1.0"
+description = "A simple expected-goals model from shot distance and angle, trained on earlier matches and checked for calibration on later ones, with Brier scores against a constant baseline."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{name = "Philipp Gandolfi", email = "philipp.gandolfi@gmail.com"}]
+dependencies = ["numpy>=2.0", "pandas>=2.2", "scikit-learn>=1.8", "matplotlib>=3.9"]
+
+[project.optional-dependencies]
+notebook = ["nbclient>=0.10", "nbformat>=5.10", "ipykernel>=6.29"]
+
+[project.scripts]
+xglab = "xglab.cli:main"
+
+[project.urls]
+Source = "https://github.com/philipp-gandolfi/expected-goals-calibration-lab"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

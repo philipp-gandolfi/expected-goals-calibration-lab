@@ -1,0 +1,12 @@
+Expected Goals Calibration Lab
+Copyright 2026 Gandolfi Insight, Pratteln, Switzerland
+
+The code is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+data/shots.csv.gz is derived from the Soccer match event dataset by L. Pappalardo and E. Massucco
+(figshare, 2019, https://doi.org/10.6084/m9.figshare.c.4415000), described in L. Pappalardo et al.,
+A public data set of spatio-temporal match events in soccer competitions, Scientific Data 6, 236
+(2019), https://doi.org/10.1038/s41597-019-0247-7. The dataset is released under the Creative
+Commons Attribution 4.0 International License (https://creativecommons.org/licenses/by/4.0/), and
+the derived table stays under that license. data/README.md lists the changes. This project is not
+affiliated with or endorsed by Wyscout or by the authors of the dataset.

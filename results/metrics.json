@@ -1,0 +1,36 @@
+{
+  "cutoff_utc": "2018-01-01 00:00:00",
+  "baseline_goal_rate": 0.1019,
+  "intercept": -1.5186,
+  "coefficients": {
+    "distance_m": -0.0882,
+    "angle_rad": 1.4528
+  },
+  "train": {
+    "shots": 20549,
+    "goals": 2094,
+    "expected_goals": 2094.0,
+    "brier_model": 0.08082,
+    "brier_baseline": 0.09152,
+    "brier_skill": 0.1168,
+    "goals_vs_xg_z": 0.0
+  },
+  "test": {
+    "shots": 19912,
+    "goals": 2177,
+    "expected_goals": 2083.8,
+    "brier_model": 0.08636,
+    "brier_baseline": 0.09743,
+    "brier_skill": 0.1136,
+    "goals_vs_xg_z": 2.29
+  },
+  "world_cup_2018": {
+    "shots": 1419,
+    "goals": 128,
+    "expected_goals": 135.6,
+    "brier_model": 0.07224,
+    "brier_baseline": 0.0822,
+    "brier_skill": 0.1212,
+    "goals_vs_xg_z": -0.73
+  }
+}
