@@ -8,6 +8,10 @@ Status: `alpha` · Python 3.11 to 3.13 · Public Wyscout data, CC BY 4.0 · [Not
 
 ## Try it in two minutes
 
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/philipp-gandolfi/expected-goals-calibration-lab?quickstart=1)
+
+**No install:** open a codespace, wait until the terminal is ready (about two minutes), then run `xglab evaluate`. A codespace runs on the free monthly hours of your own GitHub account.
+
 With [uv](https://docs.astral.sh/uv/):
 
 ```sh
